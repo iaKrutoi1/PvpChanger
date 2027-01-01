@@ -18,7 +18,7 @@ public class PvpChangerClient implements ClientModInitializer {
                 "key.pvpchanger.open_menu",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.pvpchanger"
+                KeyMapping.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
