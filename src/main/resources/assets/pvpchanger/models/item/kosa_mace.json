@@ -1,6 +1,18 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "pvpchanger:item/kosa_mace"
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "pvpchanger:item/kosa_mace"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [ 0, -90, 25 ],
+      "translation": [ 1.13, 3.2, 1.13 ],
+      "scale": [ 0.68, 0.68, 0.68 ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [ 0, 90, -25 ],
+      "translation": [ 1.13, 3.2, 1.13 ],
+      "scale": [ 0.68, 0.68, 0.68 ]
+    }
   }
 }
