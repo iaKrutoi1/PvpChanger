@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.example.pvpchanger.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ItemModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
