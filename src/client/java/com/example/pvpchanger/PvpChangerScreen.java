@@ -16,12 +16,12 @@ public class PvpChangerScreen extends Screen {
     private TextureConfig.Category currentCategory = TextureConfig.Category.SWORD;
 
     private static final Map<TextureConfig.Category, List<String>> SKINS_BY_CATEGORY = Map.of(
-            TextureConfig.Category.SWORD, List.of("Default", "Sekai Katana", "Cyber Blade", "Ruby Sword", "Short PvP Sword"),
-            TextureConfig.Category.MACE, List.of("Default", "Heavy Hammer", "Sekai Mace", "Thunder Core", "Crimson Crusher"),
+            TextureConfig.Category.SWORD, List.of("Default", "My Sword", "Sekai Katana", "Cyber Blade", "Ruby Sword"),
+            TextureConfig.Category.MACE, List.of("Default", "Kosa Mace", "Heavy Hammer", "Sekai Mace", "Thunder Core"),
             TextureConfig.Category.AXE, List.of("Default", "Battle Cleaver", "Sekai Axe", "Obsidian Edge"),
             TextureConfig.Category.TRIDENT, List.of("Default", "Poseidon Spear", "Plasma Lance"),
             TextureConfig.Category.BOW, List.of("Default", "Short Bow", "Neon Crossbow"),
-            TextureConfig.Category.SHIELD, List.of("Default", "Low Shield", "Sekai Totem", "Mini Totem"),
+            TextureConfig.Category.SHIELD, List.of("Default", "Mini Totem", "Low Shield", "Sekai Totem"),
             TextureConfig.Category.CRYSTAL, List.of("Default", "Star Crystal", "Clean Potions")
     );
 
@@ -38,7 +38,6 @@ public class PvpChangerScreen extends Screen {
         int boxX = (this.width - boxWidth) / 2;
         int boxY = (this.height - boxHeight) / 2;
 
-        // Компактные вкладки в 2 аккуратных ряда внутри рамки
         TextureConfig.Category[] categories = TextureConfig.Category.values();
         int cols = 4;
         int tabWidth = 78;
@@ -62,7 +61,6 @@ public class PvpChangerScreen extends Screen {
             ).bounds(x, y, tabWidth, tabHeight).build());
         }
 
-        // Компактный список скинов с отступом слева под иконку предмета
         List<String> skins = SKINS_BY_CATEGORY.getOrDefault(currentCategory, List.of("Default"));
         int listY = boxY + 72;
         String activeSkin = TextureConfig.getSkin(currentCategory);
@@ -91,10 +89,9 @@ public class PvpChangerScreen extends Screen {
             case CRYSTAL -> skin.contains("Potions") ? new ItemStack(Items.SPLASH_POTION) : new ItemStack(Items.END_CRYSTAL);
         };
 
-        // Привязываем кастомную модель для уже добавленных скинов, чтобы иконка в меню менялась
         String modelId = switch (skin) {
-            case "Sekai Katana" -> "sekai_katana";
-            case "Heavy Hammer" -> "heavy_hammer";
+            case "My Sword" -> "my_sword";
+            case "Kosa Mace" -> "kosa_mace";
             case "Mini Totem" -> "mini_totem";
             default -> null;
         };
@@ -113,16 +110,13 @@ public class PvpChangerScreen extends Screen {
         int boxX = (this.width - boxWidth) / 2;
         int boxY = (this.height - boxHeight) / 2;
 
-        // Полупрозрачная тёмная подложка и аккуратная рамка компактного окна
         graphics.fill(boxX, boxY, boxX + boxWidth, boxY + boxHeight, 0xCC121218);
         graphics.renderOutline(boxX, boxY, boxWidth, boxHeight, 0xFF4A90E2);
 
         super.render(graphics, mouseX, mouseY, delta);
 
-        // Заголовок компактного окна
         graphics.drawCenteredString(this.font, "§lPvpChanger §7| " + currentCategory.title, this.width / 2, boxY + 8, 0xFFFFFF);
 
-        // Отрисовка живых иконок предметов слева от каждой кнопки скина
         List<String> skins = SKINS_BY_CATEGORY.getOrDefault(currentCategory, List.of("Default"));
         int listY = boxY + 72;
         for (String skin : skins) {
